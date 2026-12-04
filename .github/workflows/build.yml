@@ -14,9 +14,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unzip project
-        run: unzip -q RiichiMahjong.zip -d src
-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -24,16 +21,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Build debug APK
-        working-directory: src/RiichiMahjong
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
-
-      - name: Publish to release "latest"
+      - name: Build and publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          cp src/RiichiMahjong/app/build/outputs/apk/debug/app-debug.apk RiichiMahjong.apk
-          gh release delete latest -y --cleanup-tag || true
-          gh release create latest RiichiMahjong.apk --title "최신 빌드" --notes "자동 빌드 ${GITHUB_SHA::7}"
+        run: bash ci.sh

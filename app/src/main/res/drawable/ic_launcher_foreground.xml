@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 108dp 적응형 아이콘: 상아색 패 위에 붉은 '中' 느낌의 도형 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 패 그림자 -->
+    <path android:fillColor="#FFB8AE8C"
+        android:pathData="M38,30h34a5,5 0,0 1,5 5v42a5,5 0,0 1,-5 5h-34a5,5 0,0 1,-5 -5v-42a5,5 0,0 1,5 -5z" />
+    <!-- 패 앞면 -->
+    <path android:fillColor="#FFFFFBF0"
+        android:pathData="M36,27h34a5,5 0,0 1,5 5v42a5,5 0,0 1,-5 5h-34a5,5 0,0 1,-5 -5v-42a5,5 0,0 1,5 -5z" />
+    <!-- 中: 가운데 상자 -->
+    <path android:fillColor="#00000000" android:strokeColor="#FFC62828" android:strokeWidth="4"
+        android:pathData="M42,42h22v14h-22z" />
+    <!-- 中: 세로획 -->
+    <path android:fillColor="#FFC62828"
+        android:pathData="M51,33h4v38h-4z" />
+</vector>
