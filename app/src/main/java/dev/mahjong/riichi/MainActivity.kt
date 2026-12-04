@@ -19,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import dev.mahjong.riichi.ui.GameScreen
 import dev.mahjong.riichi.ui.LocalTheme
+import dev.mahjong.riichi.ui.LocalTileSkin
 import dev.mahjong.riichi.ui.themeOf
 import dev.mahjong.riichi.ui.themedTypography
 import dev.mahjong.riichi.ui.SettingsScreen
@@ -38,7 +39,7 @@ class MainActivity : ComponentActivity() {
                 colorScheme = if (theme.light) lightColorScheme() else darkColorScheme(),
                 typography = themedTypography(theme.font),
             ) {
-              CompositionLocalProvider(LocalTheme provides theme) {
+              CompositionLocalProvider(LocalTheme provides theme, LocalTileSkin provides vm.settings.tileSkin) {
                 when (vm.screen) {
                     GameViewModel.Screen.TITLE -> TitleScreen(vm)
                     GameViewModel.Screen.SETTINGS -> {

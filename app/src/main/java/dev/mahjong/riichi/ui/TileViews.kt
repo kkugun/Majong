@@ -1,5 +1,6 @@
 package dev.mahjong.riichi.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -7,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -18,6 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -47,6 +51,27 @@ fun TileFace(
     val h = w * 1.36f
     val depth = w * T.tileDepth
     val MAN = T.man; val PIN = T.pin; val SOU = T.sou; val INK = T.ink
+    // 이미지 패 디자인: 그림 위에 표시용 테두리만 덧그림
+    val img = tileImage(LocalTileSkin.current, t, red)
+    if (img != null) {
+        Box(modifier.size(w, h).alpha(if (dim) 0.38f else 1f)) {
+            Image(painterResource(img), contentDescription = Tiles.name(t), modifier = Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
+            val bw = when {
+                highlight -> 2.dp
+                recommend -> 2.5.dp
+                mark != null -> (w * 0.06f).coerceAtLeast(1.5.dp)
+                else -> null
+            }
+            if (bw != null) Box(
+                Modifier.size(w * 0.955f, h * 0.966f).border(
+                    bw,
+                    when { highlight -> Color(0xFFFFC400); recommend -> T.recommend; else -> mark ?: T.tileEdge },
+                    RoundedCornerShape(w * 0.12f),
+                ),
+            )
+        }
+        return
+    }
     // 두께가 있는 테마: 아래에 패 옆면을 깔고 그 위에 앞면
     Box(modifier.size(w, h).alpha(if (dim) 0.38f else 1f)) {
     if (depth > 0.dp) Box(Modifier.size(w, h).clip(shape).background(T.tileShadow))
@@ -106,6 +131,11 @@ fun TileFace(
 fun TileBack(w: Dp, modifier: Modifier = Modifier) {
     val T = LocalTheme.current
     val shape = RoundedCornerShape(w * T.tileRadius)
+    val img = tileBackImage(LocalTileSkin.current)
+    if (img != null) {
+        Image(painterResource(img), contentDescription = null, modifier = modifier.size(w, w * 1.36f), contentScale = ContentScale.FillBounds)
+        return
+    }
     Box(
         modifier
             .size(w, w * 1.36f)

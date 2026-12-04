@@ -173,6 +173,8 @@ fun SettingsScreen(vm: GameViewModel) {
             listOf(4 * 1, 4 * 13, 4 * 22 + 1, 4 * 31, 4 * 33).forEach { TileFace(it, 30.dp) }
             TileBack(30.dp)
         }
+        SectionTitle("패 디자인", "패 그림만 바뀌어요. 테마와 따로 고를 수 있어요")
+        GridChoices(TILE_SKIN_NAMES, s.tileSkin) { vm.updateSettings(s.copy(tileSkin = it)) }
         SectionTitle("AI 성격", "같은 난이도라도 성격마다 치는 방식이 달라요")
         val ti = s.theme.coerceIn(0, 3)
         THEME_AI_NAMES[ti].forEachIndexed { i, n ->

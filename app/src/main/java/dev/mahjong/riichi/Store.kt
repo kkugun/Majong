@@ -31,6 +31,8 @@ data class Settings(
     val adviceStyle: Int = 0,
     /** AI 성격을 판마다 무작위로 */
     val randomStyles: Boolean = false,
+    /** 패 디자인: TILE_SKIN_NAMES 순서 (0 글자패) */
+    val tileSkin: Int = 1,
 )
 
 data class Stats(
@@ -59,6 +61,7 @@ class Store(ctx: Context) {
         theme = sp.getInt("theme", 0),
         adviceStyle = sp.getInt("adviceStyle", 0),
         randomStyles = sp.getBoolean("randomStyles", false),
+        tileSkin = sp.getInt("tileSkin", 1),
     )
 
     fun saveSettings(s: Settings) {
@@ -66,6 +69,7 @@ class Store(ctx: Context) {
             .putInt("level", s.level).putBoolean("hints", s.hints).putInt("speed", s.speed)
             .putBoolean("sound", s.sound).putBoolean("vibrate", s.vibrate).putInt("theme", s.theme)
             .putInt("adviceStyle", s.adviceStyle).putBoolean("randomStyles", s.randomStyles)
+            .putInt("tileSkin", s.tileSkin)
             .apply()
     }
 
